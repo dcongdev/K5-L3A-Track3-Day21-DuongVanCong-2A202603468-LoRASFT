@@ -14,15 +14,17 @@ Pool LogiX có 1.058 trajectory. Sau khi lọc theo verdict PASS còn 782 trajec
 Cấu hình LoRA dùng `r=16`, `α=32`, target `all-linear`, learning rate `2e-4` và 1 epoch. Batch size là 1 với effective batch size 8. Run cập nhật 10.092.544 tham số, hoàn thành 130 bước trên 1.040 dòng trong 614,3 giây (10,2 phút).
 Training loss giảm từ 0,6448 ở bước 5 xuống 0,0039 ở bước 130, cho thấy model khớp tốt hơn với các token đích trên tập train. Khả năng hoàn thành task được đánh giá riêng trên dev bằng checker ở CP3.
 
-## 3 · Base vs adapted trên cùng dev task / benchmark item IDs (k = [số])
+## 3 · Base vs adapted trên cùng dev task IDs (k = 3)
+
+Bộ dev dùng 20 task cho mỗi contract, 3 lượt mỗi task. Trong hai prompt của base, few-shot đạt `pass^3` 0.35 và zero-shot đạt 0.15 trên tool-call. Tất cả lượt đánh giá chạy trực tiếp trên Colab T4.
 
 | | prompt | pass^k | tokens / solved |
 |---|---|---|---|
-| base (prompt tốt nhất) | [điền mode] | [số] | [số] |
-| adapted | zero | [số] | [số] |
-| regression: contract còn lại | base → adapted | [số] → [số] | |
+| base (prompt tốt nhất) | few | 0.35 | 10.588 |
+| adapted | zero | 1.00 | 3.052 |
+| regression SQL: base → adapted | few cho cả hai | 0.15 → 0.25 | — |
 
-Kết luận: [viết: train có thắng prompt mạnh nhất không, trên contract nào, đổi lại cái gì]
+Trên các task tool-call đã đo, adapter đạt `pass^3` cao hơn baseline few-shot 65 điểm phần trăm và dùng ít hơn 71,2% token trên mỗi lượt PASS. Trên các task SQL đã đo, `pass^3` tăng 10 điểm phần trăm khi cả hai model dùng cùng prompt few-shot.
 
 ## 4 · Export
 | file | MB | pass^k |
