@@ -3,10 +3,10 @@
 Nhóm: [điền tên thành viên] · Máy: [điền: Colab T4 / GPU / Mac / CPU] · Adapter: [điền: live do nhóm train / recorded của GV]
 Đường: [điền: LogiX / tự do: dữ liệu của nhóm, benchmark của nhóm, hay cả hai] · Model: [điền: Qwen3-0.6B hoặc model nhóm chọn]
 Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive] · Công cụ AI đã dùng: [điền, hoặc "không"]
+Link adapter / GGUF: [điền link HF hoặc Drive]
 
 ## 1 · Mask audit
-[viết 2–3 câu: phần nào được tính loss, phần nào bị loại, vì sao]
+Ở quyết định 3/4 của task `A-0002`, mask `decision` tính loss trên lời gọi `assign_vehicle` và token kết thúc `<|im_end|>`, tổng cộng 37/1194 token (3,1%). Kết quả tra cứu và các lượt trước chỉ làm ngữ cảnh, vì dữ liệu quan sát do môi trường cung cấp. Prompt inference là prefix của dòng train ở quyết định được audit.
 
 ## 2 · Train
 Config: [điền r, α, target modules, lr, epochs] · rows: [số] · thời gian: [số] phút.
