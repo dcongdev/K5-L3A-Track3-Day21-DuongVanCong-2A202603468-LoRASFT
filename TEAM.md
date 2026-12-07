@@ -1,27 +1,13 @@
-# LAB 21 · Nhóm
+# LAB 21 · Bài cá nhân
 
-Tên nhóm: [điền] · Lớp: [L3A / L3B] · Repo: [điền tên repo theo SUBMISSION.md]
+Lớp L3A · Repo `K5-L3A-Track3-Day21-DuongVanCong-2A202603468-LoRASFT`
 
 | STT | Họ và tên | MSSV | Vai trò | Đã nộp link LMS |
 |---|---|---|---|---|
-| 1 | [điền] (trưởng nhóm) | [điền] | [điền] | [có / chưa] |
-| 2 | [điền] | [điền] | [điền] | [có / chưa] |
-| 3 | [điền] | [điền] | [điền] | [có / chưa] |
+| 1 | Dương Văn Công | 2A202603468 | Bài cá nhân | Có |
 
-Nhóm 1 người chỉ cần điền dòng 1. Xoá các dòng không dùng.
+## DuongVanCong-2A202603468
 
-# Cá nhân
-
-Mỗi thành viên có một mục, đặt tên theo mẫu `## HoVaTen-MSSV` (không dấu).
-
-## NguyenVanA-2201234
-
-- Checkpoint đã làm: [CP1 / CP2 / CP3 / CP4]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
-
-## HoVaTen-MSSV
-
-- Checkpoint đã làm: [điền]
-- Đã làm gì: [viết 2–3 câu]
-- Đóng góp: [số]%
+- **Checkpoint đã làm** — CP1, CP2, CP3 và CP4.
+- **Công việc** — Kiểm tra loss mask và huấn luyện adapter LoRA trên dữ liệu LogiX. Đánh giá base và adapted trên cùng tập dev, kiểm tra regression SQL, rồi export GGUF và đo lại trên cùng tập task tool-call.
+- **Đóng góp** — 100%.

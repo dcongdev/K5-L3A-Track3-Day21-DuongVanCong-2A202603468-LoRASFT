@@ -1,9 +1,9 @@
-# LAB 21 · Báo cáo (1 trang)
+# LAB 21 · LoRA SFT trên Qwen3-0.6B
 
-Nhóm: [điền tên thành viên] · Máy train: Colab T4 · Adapter: live, tự train
-Đường: LogiX · Model: `Qwen/Qwen3-0.6B`
-Repo: [điền tên repo theo SUBMISSION.md] · Thành viên và đóng góp: xem `TEAM.md`
-Link adapter / GGUF: [điền link HF hoặc Drive]
+- **Sinh viên** — Dương Văn Công · MSSV 2A202603468 · Lớp L3A · Bài cá nhân
+- **Thực nghiệm** — LogiX · `Qwen/Qwen3-0.6B` · Colab T4 · Adapter tự train (`live`)
+- **Repo bài nộp** — `K5-L3A-Track3-Day21-DuongVanCong-2A202603468-LoRASFT`
+- **Link adapter và GGUF** — [Tệp mô hình trên Hugging Face](https://huggingface.co/duongcong/lab21-qwen3-0.6b-logix/tree/main)
 
 ## 1 · Mask audit
 Ở quyết định 3/4 của task `A-0002`, mask `decision` tính loss trên lời gọi `assign_vehicle` và token kết thúc `<|im_end|>`, tổng cộng 37/1194 token (3,1%). Kết quả tra cứu và các lượt trước chỉ làm ngữ cảnh, vì dữ liệu quan sát do môi trường cung cấp. Prompt inference là prefix của dòng train ở quyết định được audit.
@@ -29,10 +29,12 @@ Trên các task tool-call đã đo, adapter đạt `pass^3` cao hơn baseline fe
 ## 4 · Export
 | file | MB | pass^k |
 |---|---|---|
-| trước export (HF) | — | [số] |
-| [điền file] | [số] | [số] |
+| trước export (HF) | — | 1.00 |
+| `n21-f16.gguf` | 1198,2 | 0.95 |
+| `n21-Q8_0.gguf` | 639,4 | 0.95 |
+| `n21-Q4_K_M.gguf` | 396,7 | 0.95 |
 
-[viết 1–2 câu: export có làm mất gì không? template có nằm trong GGUF không?]
+Trên cùng 20 task tool-call với 3 lượt mỗi task, cả ba bản GGUF giảm 5 điểm phần trăm so với HF. GGUF chứa chat template, và Q4_K_M có dung lượng nhỏ nhất trong ba bản với cùng `pass^3` quan sát được.
 
-## 5 · Điều chúng tôi chưa chắc
-[viết: giới hạn của phép đo: số task, k, một seed, máy khác nhau …]
+## 5 · Giới hạn đánh giá
+Mỗi contract được đo trên 20 task dev với 3 lượt mỗi task, nên kết quả chỉ phản ánh tập con đã chạy. F16 và hai bản quantize có cùng điểm tổng hợp, nên phép đo chưa cho biết quantization ảnh hưởng thế nào đến từng task.
